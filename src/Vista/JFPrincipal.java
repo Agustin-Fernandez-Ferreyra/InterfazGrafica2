@@ -53,7 +53,21 @@ public class JFPrincipal extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         lstMaterias = new javax.swing.JList<>();
         JPInscribirse = new javax.swing.JPanel();
+        JPInscribirse2 = new javax.swing.JPanel();
+        JLlblInscribirse1 = new javax.swing.JLabel();
+        JPInscribirsetxtNombre = new javax.swing.JTextField();
+        JLlblInscribirse2 = new javax.swing.JLabel();
+        JPInscribirsenudCuatrimestre = new javax.swing.JSpinner();
+        JPlblInscribirse3 = new javax.swing.JLabel();
+        JPInscribirsetxtCodigo = new javax.swing.JTextField();
+        JPlblInscribirse4 = new javax.swing.JLabel();
+        JPInscribirsetxtAño = new javax.swing.JTextField();
+        JPInscribirsebtnInscribirse = new javax.swing.JButton();
         JPBajaMateria = new javax.swing.JPanel();
+        JPBajaMateria2 = new javax.swing.JPanel();
+        JPBMsp2 = new javax.swing.JScrollPane();
+        JPBMlstMateria = new javax.swing.JList<>();
+        JPBMbtnDarBaja = new javax.swing.JButton();
         JPMateriaYPromedio = new javax.swing.JPanel();
         JPBuscarMateria = new javax.swing.JPanel();
         JPRegistroAsistencia = new javax.swing.JPanel();
@@ -129,20 +143,19 @@ public class JFPrincipal extends javax.swing.JFrame {
         jLabel5.setText("Materias:");
 
         lblNombre.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        lblNombre.setText("jLabel6");
         lblNombre.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        lblNombre.setPreferredSize(new java.awt.Dimension(4, 4));
 
         lblLegajo.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        lblLegajo.setText("jLabel6");
         lblLegajo.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        lblLegajo.setPreferredSize(new java.awt.Dimension(4, 4));
 
         lblCarrera.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        lblCarrera.setText("jLabel7");
         lblCarrera.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
         lblAño.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        lblAño.setText("jLabel8");
         lblAño.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        lblAño.setPreferredSize(new java.awt.Dimension(4, 26));
 
         lstMaterias.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         lstMaterias.setModel(new javax.swing.AbstractListModel<String>() {
@@ -160,24 +173,25 @@ public class JFPrincipal extends javax.swing.JFrame {
                 .addGap(338, 338, 338)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel5)
-                        .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel4)
                         .addGap(18, 18, 18)
-                        .addComponent(lblAño))
+                        .addComponent(lblAño, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(JLabel7)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel3))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblCarrera)
-                            .addComponent(lblLegajo)
-                            .addComponent(lblNombre))))
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addComponent(jLabel5)
+                            .addGap(18, 18, 18)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 198, Short.MAX_VALUE))
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel1)
+                                .addComponent(jLabel2)
+                                .addComponent(jLabel3))
+                            .addGap(18, 18, 18)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(lblNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
+                                .addComponent(lblLegajo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(lblCarrera, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                 .addContainerGap(340, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -186,55 +200,161 @@ public class JFPrincipal extends javax.swing.JFrame {
                 .addGap(57, 57, 57)
                 .addComponent(JLabel7)
                 .addGap(48, 48, 48)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jLabel1)
-                    .addComponent(lblNombre))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(lblLegajo))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 26, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addGap(16, 16, 16))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(lblLegajo, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel3)
-                    .addComponent(lblCarrera))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
-                    .addComponent(lblAño))
+                    .addComponent(lblCarrera, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblAño, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel5)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(118, Short.MAX_VALUE))
+                .addContainerGap(250, Short.MAX_VALUE))
         );
 
         JPVerPerfil.add(jPanel1, "card2");
 
         JPanelContenedor.add(JPVerPerfil, "card2");
 
-        javax.swing.GroupLayout JPInscribirseLayout = new javax.swing.GroupLayout(JPInscribirse);
-        JPInscribirse.setLayout(JPInscribirseLayout);
-        JPInscribirseLayout.setHorizontalGroup(
-            JPInscribirseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1024, Short.MAX_VALUE)
+        JPInscribirse.setLayout(new java.awt.CardLayout());
+
+        JPInscribirse2.setBackground(new java.awt.Color(255, 255, 255));
+
+        JLlblInscribirse1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        JLlblInscribirse1.setText("Ingrese el nombre de la materia:");
+
+        JPInscribirsetxtNombre.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        JPInscribirsetxtNombre.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Requerido", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 2, 10))); // NOI18N
+
+        JLlblInscribirse2.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        JLlblInscribirse2.setText("Ingrese el cuatrimestre:");
+
+        JPInscribirsenudCuatrimestre.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Requerido", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 2, 10))); // NOI18N
+
+        JPlblInscribirse3.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        JPlblInscribirse3.setText("Ingrese el código de la materia:");
+
+        JPInscribirsetxtCodigo.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        JPInscribirsetxtCodigo.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Requerido", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 2, 10))); // NOI18N
+
+        JPlblInscribirse4.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        JPlblInscribirse4.setText("Ingrese el año:");
+
+        JPInscribirsetxtAño.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        JPInscribirsetxtAño.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Requerido", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 2, 10))); // NOI18N
+
+        JPInscribirsebtnInscribirse.setBackground(new java.awt.Color(0, 170, 228));
+        JPInscribirsebtnInscribirse.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        JPInscribirsebtnInscribirse.setForeground(new java.awt.Color(255, 255, 255));
+        JPInscribirsebtnInscribirse.setText("Inscribirse");
+
+        javax.swing.GroupLayout JPInscribirse2Layout = new javax.swing.GroupLayout(JPInscribirse2);
+        JPInscribirse2.setLayout(JPInscribirse2Layout);
+        JPInscribirse2Layout.setHorizontalGroup(
+            JPInscribirse2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(JPInscribirse2Layout.createSequentialGroup()
+                .addGap(201, 201, 201)
+                .addGroup(JPInscribirse2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(JPInscribirse2Layout.createSequentialGroup()
+                        .addGroup(JPInscribirse2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(JLlblInscribirse1)
+                            .addComponent(JLlblInscribirse2)
+                            .addComponent(JPlblInscribirse3))
+                        .addGap(18, 18, 18)
+                        .addGroup(JPInscribirse2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(JPInscribirsetxtNombre)
+                            .addComponent(JPInscribirsetxtCodigo, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
+                            .addComponent(JPInscribirsenudCuatrimestre, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(JPInscribirse2Layout.createSequentialGroup()
+                        .addComponent(JPlblInscribirse4)
+                        .addGroup(JPInscribirse2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(JPInscribirse2Layout.createSequentialGroup()
+                                .addGap(141, 141, 141)
+                                .addComponent(JPInscribirsetxtAño, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(JPInscribirse2Layout.createSequentialGroup()
+                                .addGap(82, 82, 82)
+                                .addComponent(JPInscribirsebtnInscribirse, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap(309, Short.MAX_VALUE))
         );
-        JPInscribirseLayout.setVerticalGroup(
-            JPInscribirseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+        JPInscribirse2Layout.setVerticalGroup(
+            JPInscribirse2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(JPInscribirse2Layout.createSequentialGroup()
+                .addGap(101, 101, 101)
+                .addGroup(JPInscribirse2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(JLlblInscribirse1)
+                    .addComponent(JPInscribirsetxtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(JPInscribirse2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(JLlblInscribirse2)
+                    .addComponent(JPInscribirsenudCuatrimestre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(JPInscribirse2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(JPInscribirsetxtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(JPlblInscribirse3))
+                .addGap(18, 18, 18)
+                .addGroup(JPInscribirse2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(JPlblInscribirse4)
+                    .addComponent(JPInscribirsetxtAño, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(56, 56, 56)
+                .addComponent(JPInscribirsebtnInscribirse, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(329, Short.MAX_VALUE))
         );
+
+        JPInscribirse.add(JPInscribirse2, "card2");
 
         JPanelContenedor.add(JPInscribirse, "card4");
 
-        javax.swing.GroupLayout JPBajaMateriaLayout = new javax.swing.GroupLayout(JPBajaMateria);
-        JPBajaMateria.setLayout(JPBajaMateriaLayout);
-        JPBajaMateriaLayout.setHorizontalGroup(
-            JPBajaMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1024, Short.MAX_VALUE)
+        JPBajaMateria.setLayout(new java.awt.CardLayout());
+
+        JPBajaMateria2.setBackground(new java.awt.Color(255, 255, 255));
+
+        JPBMlstMateria.setBackground(new java.awt.Color(217, 217, 217));
+        JPBMlstMateria.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        JPBMsp2.setViewportView(JPBMlstMateria);
+
+        JPBMbtnDarBaja.setBackground(new java.awt.Color(0, 170, 228));
+        JPBMbtnDarBaja.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        JPBMbtnDarBaja.setForeground(new java.awt.Color(255, 255, 255));
+        JPBMbtnDarBaja.setText("Dar de baja");
+
+        javax.swing.GroupLayout JPBajaMateria2Layout = new javax.swing.GroupLayout(JPBajaMateria2);
+        JPBajaMateria2.setLayout(JPBajaMateria2Layout);
+        JPBajaMateria2Layout.setHorizontalGroup(
+            JPBajaMateria2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(JPBajaMateria2Layout.createSequentialGroup()
+                .addGroup(JPBajaMateria2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(JPBajaMateria2Layout.createSequentialGroup()
+                        .addGap(367, 367, 367)
+                        .addComponent(JPBMsp2, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(JPBajaMateria2Layout.createSequentialGroup()
+                        .addGap(409, 409, 409)
+                        .addComponent(JPBMbtnDarBaja, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(407, Short.MAX_VALUE))
         );
-        JPBajaMateriaLayout.setVerticalGroup(
-            JPBajaMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+        JPBajaMateria2Layout.setVerticalGroup(
+            JPBajaMateria2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(JPBajaMateria2Layout.createSequentialGroup()
+                .addGap(69, 69, 69)
+                .addComponent(JPBMsp2, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(33, 33, 33)
+                .addComponent(JPBMbtnDarBaja, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(329, Short.MAX_VALUE))
         );
+
+        JPBajaMateria.add(JPBajaMateria2, "card2");
 
         JPanelContenedor.add(JPBajaMateria, "card5");
 
@@ -246,7 +366,7 @@ public class JFPrincipal extends javax.swing.JFrame {
         );
         JPMateriaYPromedioLayout.setVerticalGroup(
             JPMateriaYPromedioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+            .addGap(0, 749, Short.MAX_VALUE)
         );
 
         JPanelContenedor.add(JPMateriaYPromedio, "card6");
@@ -259,7 +379,7 @@ public class JFPrincipal extends javax.swing.JFrame {
         );
         JPBuscarMateriaLayout.setVerticalGroup(
             JPBuscarMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+            .addGap(0, 749, Short.MAX_VALUE)
         );
 
         JPanelContenedor.add(JPBuscarMateria, "card7");
@@ -272,7 +392,7 @@ public class JFPrincipal extends javax.swing.JFrame {
         );
         JPRegistroAsistenciaLayout.setVerticalGroup(
             JPRegistroAsistenciaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+            .addGap(0, 749, Short.MAX_VALUE)
         );
 
         JPanelContenedor.add(JPRegistroAsistencia, "card8");
@@ -285,7 +405,7 @@ public class JFPrincipal extends javax.swing.JFrame {
         );
         JPRegistroNotaLayout.setVerticalGroup(
             JPRegistroNotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+            .addGap(0, 749, Short.MAX_VALUE)
         );
 
         JPanelContenedor.add(JPRegistroNota, "card9");
@@ -298,7 +418,7 @@ public class JFPrincipal extends javax.swing.JFrame {
         );
         JPReportesLayout.setVerticalGroup(
             JPReportesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+            .addGap(0, 749, Short.MAX_VALUE)
         );
 
         JPanelContenedor.add(JPReportes, "card10");
@@ -465,6 +585,8 @@ public class JFPrincipal extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenu JGestion;
     private javax.swing.JLabel JLabel7;
+    private javax.swing.JLabel JLlblInscribirse1;
+    private javax.swing.JLabel JLlblInscribirse2;
     private javax.swing.JMenuItem JMIAsistencia;
     private javax.swing.JMenuItem JMIBuscarMateria;
     private javax.swing.JMenuItem JMIDarseBaja;
@@ -475,9 +597,19 @@ public class JFPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem JMIVerPerfil;
     private javax.swing.JMenuItem JMItemMateria;
     private javax.swing.JMenuBar JMenuPrincipal;
+    private javax.swing.JButton JPBMbtnDarBaja;
+    private javax.swing.JList<String> JPBMlstMateria;
+    private javax.swing.JScrollPane JPBMsp2;
     private javax.swing.JPanel JPBajaMateria;
+    private javax.swing.JPanel JPBajaMateria2;
     private javax.swing.JPanel JPBuscarMateria;
     private javax.swing.JPanel JPInscribirse;
+    private javax.swing.JPanel JPInscribirse2;
+    private javax.swing.JButton JPInscribirsebtnInscribirse;
+    private javax.swing.JSpinner JPInscribirsenudCuatrimestre;
+    private javax.swing.JTextField JPInscribirsetxtAño;
+    private javax.swing.JTextField JPInscribirsetxtCodigo;
+    private javax.swing.JTextField JPInscribirsetxtNombre;
     private javax.swing.JPanel JPMateriaYPromedio;
     private javax.swing.JPanel JPRegistroAsistencia;
     private javax.swing.JPanel JPRegistroNota;
@@ -486,6 +618,8 @@ public class JFPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel JPanelContenedor;
     private javax.swing.JPanel JPanelPerfil;
     private javax.swing.JMenu JPerfil;
+    private javax.swing.JLabel JPlblInscribirse3;
+    private javax.swing.JLabel JPlblInscribirse4;
     private javax.swing.JMenu JRegistros;
     private javax.swing.JMenu JReportes;
     private javax.swing.JMenu JSalir;
