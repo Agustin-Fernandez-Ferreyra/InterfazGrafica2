@@ -55,7 +55,30 @@ public class JFPrincipal extends javax.swing.JFrame {
         JPInscribirse = new javax.swing.JPanel();
         JPBajaMateria = new javax.swing.JPanel();
         JPMateriaYPromedio = new javax.swing.JPanel();
+        JPMateriaYPromedio2 = new javax.swing.JPanel();
+        BtnConsultarPromedio = new javax.swing.JButton();
+        Scrollpane2Materias = new javax.swing.JScrollPane();
+        JlistMaterias = new javax.swing.JList<>();
+        Parcial1 = new javax.swing.JLabel();
+        Parcial2 = new javax.swing.JLabel();
+        IEFI = new javax.swing.JLabel();
+        Recuperatorio = new javax.swing.JLabel();
+        FINAL = new javax.swing.JLabel();
+        Promedio = new javax.swing.JLabel();
+        JlabelParcial1 = new javax.swing.JLabel();
+        JlabelParcial2 = new javax.swing.JLabel();
+        JLblRecuperatorio = new javax.swing.JLabel();
+        JlableIefi = new javax.swing.JLabel();
+        JlblFinal = new javax.swing.JLabel();
+        JlblPromedio = new javax.swing.JLabel();
         JPBuscarMateria = new javax.swing.JPanel();
+        JpaneBuscarMateria = new javax.swing.JPanel();
+        INGRESARCODIGO = new javax.swing.JLabel();
+        INGRESARNOMBRE = new javax.swing.JLabel();
+        LblMateriaEncontrada = new javax.swing.JLabel();
+        BtnBuscarMateria = new javax.swing.JButton();
+        TxTIngresarNombre = new javax.swing.JTextField();
+        TxtIngresarCodigo = new javax.swing.JTextField();
         JPRegistroAsistencia = new javax.swing.JPanel();
         JPRegistroNota = new javax.swing.JPanel();
         JPReportes = new javax.swing.JPanel();
@@ -178,7 +201,7 @@ public class JFPrincipal extends javax.swing.JFrame {
                             .addComponent(lblCarrera)
                             .addComponent(lblLegajo)
                             .addComponent(lblNombre))))
-                .addContainerGap(340, Short.MAX_VALUE))
+                .addContainerGap(370, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -205,7 +228,7 @@ public class JFPrincipal extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel5)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(118, Short.MAX_VALUE))
+                .addContainerGap(130, Short.MAX_VALUE))
         );
 
         JPVerPerfil.add(jPanel1, "card2");
@@ -216,11 +239,11 @@ public class JFPrincipal extends javax.swing.JFrame {
         JPInscribirse.setLayout(JPInscribirseLayout);
         JPInscribirseLayout.setHorizontalGroup(
             JPInscribirseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1024, Short.MAX_VALUE)
+            .addGap(0, 1054, Short.MAX_VALUE)
         );
         JPInscribirseLayout.setVerticalGroup(
             JPInscribirseLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+            .addGap(0, 653, Short.MAX_VALUE)
         );
 
         JPanelContenedor.add(JPInscribirse, "card4");
@@ -229,38 +252,224 @@ public class JFPrincipal extends javax.swing.JFrame {
         JPBajaMateria.setLayout(JPBajaMateriaLayout);
         JPBajaMateriaLayout.setHorizontalGroup(
             JPBajaMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1024, Short.MAX_VALUE)
+            .addGap(0, 1054, Short.MAX_VALUE)
         );
         JPBajaMateriaLayout.setVerticalGroup(
             JPBajaMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+            .addGap(0, 653, Short.MAX_VALUE)
         );
 
         JPanelContenedor.add(JPBajaMateria, "card5");
 
-        javax.swing.GroupLayout JPMateriaYPromedioLayout = new javax.swing.GroupLayout(JPMateriaYPromedio);
-        JPMateriaYPromedio.setLayout(JPMateriaYPromedioLayout);
-        JPMateriaYPromedioLayout.setHorizontalGroup(
-            JPMateriaYPromedioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1024, Short.MAX_VALUE)
+        JPMateriaYPromedio.setLayout(new java.awt.CardLayout());
+
+        JPMateriaYPromedio2.setBackground(new java.awt.Color(255, 255, 255));
+
+        BtnConsultarPromedio.setBackground(new java.awt.Color(0, 170, 228));
+        BtnConsultarPromedio.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        BtnConsultarPromedio.setText("Consultar Promedio");
+        BtnConsultarPromedio.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        BtnConsultarPromedio.addActionListener(this::BtnConsultarPromedioActionPerformed);
+
+        JlistMaterias.setBackground(new java.awt.Color(217, 217, 217));
+        JlistMaterias.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        JlistMaterias.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        JlistMaterias.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        Scrollpane2Materias.setViewportView(JlistMaterias);
+
+        Parcial1.setText("PARCIAL 1:");
+        Parcial1.setToolTipText("");
+
+        Parcial2.setText("PARCIAL 2:");
+
+        IEFI.setText("IEFI:");
+
+        Recuperatorio.setText("RECUPERATORIO:");
+
+        FINAL.setText("FINAL:");
+
+        Promedio.setText("PROMEDIO:");
+
+        JlabelParcial1.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        JlabelParcial1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        JlabelParcial1.setText("-");
+        JlabelParcial1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        JlabelParcial2.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        JlabelParcial2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        JlabelParcial2.setText("-");
+        JlabelParcial2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        JLblRecuperatorio.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        JLblRecuperatorio.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        JLblRecuperatorio.setText("-");
+        JLblRecuperatorio.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        JlableIefi.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        JlableIefi.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        JlableIefi.setText("-");
+        JlableIefi.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        JlblFinal.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        JlblFinal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        JlblFinal.setText("-");
+        JlblFinal.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        JlblPromedio.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        JlblPromedio.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        JlblPromedio.setText("-");
+        JlblPromedio.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        javax.swing.GroupLayout JPMateriaYPromedio2Layout = new javax.swing.GroupLayout(JPMateriaYPromedio2);
+        JPMateriaYPromedio2.setLayout(JPMateriaYPromedio2Layout);
+        JPMateriaYPromedio2Layout.setHorizontalGroup(
+            JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(JPMateriaYPromedio2Layout.createSequentialGroup()
+                .addGap(76, 76, 76)
+                .addComponent(Scrollpane2Materias, javax.swing.GroupLayout.PREFERRED_SIZE, 352, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(22, 22, 22)
+                .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(JPMateriaYPromedio2Layout.createSequentialGroup()
+                        .addComponent(BtnConsultarPromedio, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(372, 372, 372))
+                    .addGroup(JPMateriaYPromedio2Layout.createSequentialGroup()
+                        .addGap(10, 10, 10)
+                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(JPMateriaYPromedio2Layout.createSequentialGroup()
+                                .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(FINAL)
+                                    .addComponent(Promedio))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(JlblPromedio, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(JlableIefi, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 122, Short.MAX_VALUE)
+                                    .addComponent(JlblFinal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGap(372, 372, 372))
+                            .addGroup(JPMateriaYPromedio2Layout.createSequentialGroup()
+                                .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(IEFI)
+                                    .addGroup(JPMateriaYPromedio2Layout.createSequentialGroup()
+                                        .addComponent(Recuperatorio)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(JLblRecuperatorio, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addGroup(JPMateriaYPromedio2Layout.createSequentialGroup()
+                                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(Parcial2)
+                                            .addComponent(Parcial1))
+                                        .addGap(24, 24, 24)
+                                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(JlabelParcial1, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(JlabelParcial2, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))))
         );
-        JPMateriaYPromedioLayout.setVerticalGroup(
-            JPMateriaYPromedioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+        JPMateriaYPromedio2Layout.setVerticalGroup(
+            JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, JPMateriaYPromedio2Layout.createSequentialGroup()
+                .addContainerGap(133, Short.MAX_VALUE)
+                .addComponent(BtnConsultarPromedio, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16)
+                .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, JPMateriaYPromedio2Layout.createSequentialGroup()
+                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(JlabelParcial1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Parcial1))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(Parcial2)
+                            .addComponent(JlabelParcial2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(Recuperatorio)
+                            .addComponent(JLblRecuperatorio, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(20, 20, 20)
+                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(IEFI)
+                            .addComponent(JlableIefi, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(FINAL)
+                            .addComponent(JlblFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(29, 29, 29)
+                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(Promedio)
+                            .addComponent(JlblPromedio, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(46, 46, 46))
+                    .addComponent(Scrollpane2Materias, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 321, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(145, 145, 145))
         );
+
+        JPMateriaYPromedio.add(JPMateriaYPromedio2, "card15");
 
         JPanelContenedor.add(JPMateriaYPromedio, "card6");
 
-        javax.swing.GroupLayout JPBuscarMateriaLayout = new javax.swing.GroupLayout(JPBuscarMateria);
-        JPBuscarMateria.setLayout(JPBuscarMateriaLayout);
-        JPBuscarMateriaLayout.setHorizontalGroup(
-            JPBuscarMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1024, Short.MAX_VALUE)
+        JPBuscarMateria.setLayout(new java.awt.CardLayout());
+
+        JpaneBuscarMateria.setBackground(new java.awt.Color(255, 255, 255));
+
+        INGRESARCODIGO.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        INGRESARCODIGO.setText("INGRESAR EL CODIGO DE LA MATERIA:");
+
+        INGRESARNOMBRE.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        INGRESARNOMBRE.setText("INGRESAR EL NOMBRE DE LA MATERIA:");
+
+        LblMateriaEncontrada.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        LblMateriaEncontrada.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LblMateriaEncontrada.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        BtnBuscarMateria.setBackground(new java.awt.Color(0, 170, 228));
+        BtnBuscarMateria.setText("BUSCAR MATERIA");
+
+        TxTIngresarNombre.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        TxTIngresarNombre.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "*Requerido", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 2, 10))); // NOI18N
+
+        TxtIngresarCodigo.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        TxtIngresarCodigo.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "*Requerido", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 2, 10))); // NOI18N
+
+        javax.swing.GroupLayout JpaneBuscarMateriaLayout = new javax.swing.GroupLayout(JpaneBuscarMateria);
+        JpaneBuscarMateria.setLayout(JpaneBuscarMateriaLayout);
+        JpaneBuscarMateriaLayout.setHorizontalGroup(
+            JpaneBuscarMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(JpaneBuscarMateriaLayout.createSequentialGroup()
+                .addGroup(JpaneBuscarMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(LblMateriaEncontrada, javax.swing.GroupLayout.PREFERRED_SIZE, 591, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(JpaneBuscarMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(JpaneBuscarMateriaLayout.createSequentialGroup()
+                            .addGap(176, 176, 176)
+                            .addGroup(JpaneBuscarMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(INGRESARNOMBRE)
+                                .addComponent(INGRESARCODIGO))
+                            .addGap(56, 56, 56)
+                            .addGroup(JpaneBuscarMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(TxtIngresarCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(TxTIngresarNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(JpaneBuscarMateriaLayout.createSequentialGroup()
+                            .addGap(344, 344, 344)
+                            .addComponent(BtnBuscarMateria, javax.swing.GroupLayout.PREFERRED_SIZE, 287, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(305, Short.MAX_VALUE))
         );
-        JPBuscarMateriaLayout.setVerticalGroup(
-            JPBuscarMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+        JpaneBuscarMateriaLayout.setVerticalGroup(
+            JpaneBuscarMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(JpaneBuscarMateriaLayout.createSequentialGroup()
+                .addGap(121, 121, 121)
+                .addGroup(JpaneBuscarMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(INGRESARNOMBRE)
+                    .addComponent(TxTIngresarNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(95, 95, 95)
+                .addGroup(JpaneBuscarMateriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(INGRESARCODIGO)
+                    .addComponent(TxtIngresarCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(72, 72, 72)
+                .addComponent(BtnBuscarMateria, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(27, 27, 27)
+                .addComponent(LblMateriaEncontrada, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(168, Short.MAX_VALUE))
         );
+
+        JPBuscarMateria.add(JpaneBuscarMateria, "card2");
 
         JPanelContenedor.add(JPBuscarMateria, "card7");
 
@@ -268,11 +477,11 @@ public class JFPrincipal extends javax.swing.JFrame {
         JPRegistroAsistencia.setLayout(JPRegistroAsistenciaLayout);
         JPRegistroAsistenciaLayout.setHorizontalGroup(
             JPRegistroAsistenciaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1024, Short.MAX_VALUE)
+            .addGap(0, 1054, Short.MAX_VALUE)
         );
         JPRegistroAsistenciaLayout.setVerticalGroup(
             JPRegistroAsistenciaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+            .addGap(0, 653, Short.MAX_VALUE)
         );
 
         JPanelContenedor.add(JPRegistroAsistencia, "card8");
@@ -281,11 +490,11 @@ public class JFPrincipal extends javax.swing.JFrame {
         JPRegistroNota.setLayout(JPRegistroNotaLayout);
         JPRegistroNotaLayout.setHorizontalGroup(
             JPRegistroNotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1024, Short.MAX_VALUE)
+            .addGap(0, 1054, Short.MAX_VALUE)
         );
         JPRegistroNotaLayout.setVerticalGroup(
             JPRegistroNotaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+            .addGap(0, 653, Short.MAX_VALUE)
         );
 
         JPanelContenedor.add(JPRegistroNota, "card9");
@@ -294,11 +503,11 @@ public class JFPrincipal extends javax.swing.JFrame {
         JPReportes.setLayout(JPReportesLayout);
         JPReportesLayout.setHorizontalGroup(
             JPReportesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1024, Short.MAX_VALUE)
+            .addGap(0, 1054, Short.MAX_VALUE)
         );
         JPReportesLayout.setVerticalGroup(
             JPReportesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 641, Short.MAX_VALUE)
+            .addGap(0, 653, Short.MAX_VALUE)
         );
 
         JPanelContenedor.add(JPReportes, "card10");
@@ -456,6 +665,10 @@ public class JFPrincipal extends javax.swing.JFrame {
         System.exit(0);
     }//GEN-LAST:event_JMISalirActionPerformed
 
+    private void BtnConsultarPromedioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnConsultarPromedioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BtnConsultarPromedioActionPerformed
+
     
     public static void main(String args[]) {
         
@@ -463,8 +676,15 @@ public class JFPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BtnBuscarMateria;
+    private javax.swing.JButton BtnConsultarPromedio;
+    private javax.swing.JLabel FINAL;
+    private javax.swing.JLabel IEFI;
+    private javax.swing.JLabel INGRESARCODIGO;
+    private javax.swing.JLabel INGRESARNOMBRE;
     private javax.swing.JMenu JGestion;
     private javax.swing.JLabel JLabel7;
+    private javax.swing.JLabel JLblRecuperatorio;
     private javax.swing.JMenuItem JMIAsistencia;
     private javax.swing.JMenuItem JMIBuscarMateria;
     private javax.swing.JMenuItem JMIDarseBaja;
@@ -479,6 +699,7 @@ public class JFPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel JPBuscarMateria;
     private javax.swing.JPanel JPInscribirse;
     private javax.swing.JPanel JPMateriaYPromedio;
+    private javax.swing.JPanel JPMateriaYPromedio2;
     private javax.swing.JPanel JPRegistroAsistencia;
     private javax.swing.JPanel JPRegistroNota;
     private javax.swing.JPanel JPReportes;
@@ -489,6 +710,21 @@ public class JFPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu JRegistros;
     private javax.swing.JMenu JReportes;
     private javax.swing.JMenu JSalir;
+    private javax.swing.JLabel JlabelParcial1;
+    private javax.swing.JLabel JlabelParcial2;
+    private javax.swing.JLabel JlableIefi;
+    private javax.swing.JLabel JlblFinal;
+    private javax.swing.JLabel JlblPromedio;
+    private javax.swing.JList<String> JlistMaterias;
+    private javax.swing.JPanel JpaneBuscarMateria;
+    private javax.swing.JLabel LblMateriaEncontrada;
+    private javax.swing.JLabel Parcial1;
+    private javax.swing.JLabel Parcial2;
+    private javax.swing.JLabel Promedio;
+    private javax.swing.JLabel Recuperatorio;
+    private javax.swing.JScrollPane Scrollpane2Materias;
+    private javax.swing.JTextField TxTIngresarNombre;
+    private javax.swing.JTextField TxtIngresarCodigo;
     private javax.swing.JButton btnIniciarSesion;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
