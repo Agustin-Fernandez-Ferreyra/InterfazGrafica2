@@ -82,6 +82,12 @@ public class JFPrincipal extends javax.swing.JFrame {
         JPRegistroAsistencia = new javax.swing.JPanel();
         JPRegistroNota = new javax.swing.JPanel();
         JPReportes = new javax.swing.JPanel();
+        jPanelReportes = new javax.swing.JPanel();
+        btnReportesGeneral = new javax.swing.JButton();
+        btnReportesMateriasCriticas = new javax.swing.JButton();
+        btnReportesMateriasAprobadas = new javax.swing.JButton();
+        jScrollPaneReportes = new javax.swing.JScrollPane();
+        lstResultado = new javax.swing.JTable();
         JMenuPrincipal = new javax.swing.JMenuBar();
         JPerfil = new javax.swing.JMenu();
         JMIVerPerfil = new javax.swing.JMenuItem();
@@ -100,7 +106,6 @@ public class JFPrincipal extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Autogestión - Instancia Evaluativa 2");
-        setPreferredSize(new java.awt.Dimension(1024, 680));
 
         JPanelContenedor.setLayout(new java.awt.CardLayout());
 
@@ -378,7 +383,7 @@ public class JFPrincipal extends javax.swing.JFrame {
                             .addComponent(JlabelParcial1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(Parcial1))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(Parcial2)
                             .addComponent(JlabelParcial2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
@@ -390,11 +395,11 @@ public class JFPrincipal extends javax.swing.JFrame {
                             .addComponent(IEFI)
                             .addComponent(JlableIefi, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
-                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(FINAL)
                             .addComponent(JlblFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(29, 29, 29)
-                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(JPMateriaYPromedio2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(Promedio)
                             .addComponent(JlblPromedio, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(46, 46, 46))
@@ -499,16 +504,69 @@ public class JFPrincipal extends javax.swing.JFrame {
 
         JPanelContenedor.add(JPRegistroNota, "card9");
 
-        javax.swing.GroupLayout JPReportesLayout = new javax.swing.GroupLayout(JPReportes);
-        JPReportes.setLayout(JPReportesLayout);
-        JPReportesLayout.setHorizontalGroup(
-            JPReportesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1054, Short.MAX_VALUE)
+        JPReportes.setLayout(new java.awt.CardLayout());
+
+        btnReportesGeneral.setBackground(new java.awt.Color(0, 170, 228));
+        btnReportesGeneral.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btnReportesGeneral.setForeground(new java.awt.Color(255, 255, 255));
+        btnReportesGeneral.setText("Reporte General");
+
+        btnReportesMateriasCriticas.setBackground(new java.awt.Color(0, 170, 228));
+        btnReportesMateriasCriticas.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btnReportesMateriasCriticas.setForeground(new java.awt.Color(255, 255, 255));
+        btnReportesMateriasCriticas.setText("Reporte Materias Criticas");
+
+        btnReportesMateriasAprobadas.setBackground(new java.awt.Color(0, 170, 228));
+        btnReportesMateriasAprobadas.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btnReportesMateriasAprobadas.setForeground(new java.awt.Color(255, 255, 255));
+        btnReportesMateriasAprobadas.setText("Reporte Materias Aprobadas");
+
+        lstResultado.setBackground(new java.awt.Color(217, 217, 217));
+        lstResultado.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lstResultado.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        lstResultado.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {},
+                {},
+                {},
+                {}
+            },
+            new String [] {
+
+            }
+        ));
+        jScrollPaneReportes.setViewportView(lstResultado);
+
+        javax.swing.GroupLayout jPanelReportesLayout = new javax.swing.GroupLayout(jPanelReportes);
+        jPanelReportes.setLayout(jPanelReportesLayout);
+        jPanelReportesLayout.setHorizontalGroup(
+            jPanelReportesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelReportesLayout.createSequentialGroup()
+                .addGap(110, 110, 110)
+                .addGroup(jPanelReportesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPaneReportes)
+                    .addGroup(jPanelReportesLayout.createSequentialGroup()
+                        .addComponent(btnReportesGeneral)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnReportesMateriasCriticas)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnReportesMateriasAprobadas)))
+                .addContainerGap(153, Short.MAX_VALUE))
         );
-        JPReportesLayout.setVerticalGroup(
-            JPReportesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 653, Short.MAX_VALUE)
+        jPanelReportesLayout.setVerticalGroup(
+            jPanelReportesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanelReportesLayout.createSequentialGroup()
+                .addGap(93, 93, 93)
+                .addGroup(jPanelReportesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnReportesGeneral)
+                    .addComponent(btnReportesMateriasCriticas)
+                    .addComponent(btnReportesMateriasAprobadas))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPaneReportes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(106, Short.MAX_VALUE))
         );
+
+        JPReportes.add(jPanelReportes, "card2");
 
         JPanelContenedor.add(JPReportes, "card10");
 
@@ -726,17 +784,23 @@ public class JFPrincipal extends javax.swing.JFrame {
     private javax.swing.JTextField TxTIngresarNombre;
     private javax.swing.JTextField TxtIngresarCodigo;
     private javax.swing.JButton btnIniciarSesion;
+    private javax.swing.JButton btnReportesGeneral;
+    private javax.swing.JButton btnReportesMateriasAprobadas;
+    private javax.swing.JButton btnReportesMateriasCriticas;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanelReportes;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPaneReportes;
     private javax.swing.JLabel lblAño;
     private javax.swing.JLabel lblCarrera;
     private javax.swing.JLabel lblLegajo;
     private javax.swing.JLabel lblNombre;
     private javax.swing.JList<String> lstMaterias;
+    private javax.swing.JTable lstResultado;
     // End of variables declaration//GEN-END:variables
 }
